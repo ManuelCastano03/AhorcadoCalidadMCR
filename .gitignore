@@ -1,0 +1,7 @@
+# Compilados de Eclipse
+bin/
+*.class
+
+# Ficheros del sistema
+.DS_Store
+Thumbs.db
