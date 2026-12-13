@@ -25,4 +25,28 @@ public class Partida {
     public int getNumeroLetras() {
         return palabra.length();
     }
+
+    // Descubre la letra en todas sus posiciones.
+    // Devuelve true si la letra esta en la palabra.
+    public boolean probarLetra(char letra) {
+        letra = Character.toLowerCase(letra);
+        boolean acierto = false;
+        for (int i = 0; i < palabra.length(); i++) {
+            if (palabra.charAt(i) == letra) {
+                letras[i] = letra;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
+
+    // Devuelve true si quedan letras por descubrir
+    public boolean quedanLetras() {
+        for (int i = 0; i < letras.length; i++) {
+            if (letras[i] == '_') {
+                return true;
+            }
+        }
+        return false;
+    }
 }
