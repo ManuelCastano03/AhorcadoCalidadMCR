@@ -2,8 +2,11 @@ package ahorcado;
 
 public class Partida {
 
+    public static final int MAX_FALLOS = 6;
+
     private String palabra;
     private char[] letras;
+    private int fallos;
 
     public Partida(String palabra) {
         this.palabra = palabra.toLowerCase();
@@ -11,6 +14,7 @@ public class Partida {
         for (int i = 0; i < letras.length; i++) {
             letras[i] = '_';
         }
+        fallos = 0;
     }
 
     // Devuelve la palabra con guiones, por ejemplo: _ _ _ _
@@ -27,6 +31,7 @@ public class Partida {
     }
 
     // Descubre la letra en todas sus posiciones.
+    // Si la letra no esta, suma un fallo.
     // Devuelve true si la letra esta en la palabra.
     public boolean probarLetra(char letra) {
         letra = Character.toLowerCase(letra);
@@ -36,6 +41,9 @@ public class Partida {
                 letras[i] = letra;
                 acierto = true;
             }
+        }
+        if (!acierto) {
+            fallos++;
         }
         return acierto;
     }
@@ -48,5 +56,13 @@ public class Partida {
             }
         }
         return false;
+    }
+
+    public int getFallos() {
+        return fallos;
+    }
+
+    public int getIntentosRestantes() {
+        return MAX_FALLOS - fallos;
     }
 }
