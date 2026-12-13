@@ -65,4 +65,18 @@ public class Partida {
     public int getIntentosRestantes() {
         return MAX_FALLOS - fallos;
     }
+
+    public String getPalabra() {
+        return palabra;
+    }
+
+    // Se gana cuando no quedan letras por descubrir
+    public boolean haGanado() {
+        return !quedanLetras();
+    }
+
+    // Se pierde al llegar al maximo de fallos
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
 }

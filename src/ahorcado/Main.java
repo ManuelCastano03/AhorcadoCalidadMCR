@@ -11,7 +11,7 @@ public class Main {
         consola.mostrar("=== JUEGO DEL AHORCADO ===");
         consola.mostrar("La palabra tiene " + partida.getNumeroLetras() + " letras:");
 
-        while (partida.quedanLetras() && partida.getFallos() < Partida.MAX_FALLOS) {
+        while (!partida.haGanado() && !partida.haPerdido()) {
             consola.mostrar("");
             consola.mostrar(dibujo.dibujar(partida.getFallos()));
             consola.mostrar(partida.getPalabraOculta());
@@ -28,5 +28,11 @@ public class Main {
         consola.mostrar("");
         consola.mostrar(dibujo.dibujar(partida.getFallos()));
         consola.mostrar(partida.getPalabraOculta());
+
+        if (partida.haGanado()) {
+            consola.mostrar("Enhorabuena, has ganado! Has adivinado la palabra.");
+        } else {
+            consola.mostrar("Has perdido. La palabra era: " + partida.getPalabra());
+        }
     }
 }
