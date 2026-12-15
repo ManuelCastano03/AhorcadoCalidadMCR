@@ -73,6 +73,21 @@ public class Consola {
         }
     }
 
+    // Pide la opcion del menu hasta que escriba 1 o 2
+    public int leerOpcion() {
+        while (true) {
+            System.out.print("Elige una opcion (1 o 2): ");
+            String texto = teclado.nextLine().trim();
+            if (texto.equals("1")) {
+                return 1;
+            }
+            if (texto.equals("2")) {
+                return 2;
+            }
+            System.out.println("Opcion no valida.");
+        }
+    }
+
     public void mostrar(String mensaje) {
         System.out.println(mensaje);
     }

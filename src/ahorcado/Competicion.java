@@ -2,6 +2,9 @@ package ahorcado;
 
 public class Competicion {
 
+    public static final int VICTORIAS_PARA_GANAR = 3;
+    public static final int MAX_PARTIDAS = 5;
+
     private Jugador[] jugadores = new Jugador[2];
     private int partidasJugadas;
 
@@ -29,5 +32,32 @@ public class Competicion {
 
     public int getPartidasJugadas() {
         return partidasJugadas;
+    }
+
+    // Apunta quien gana la partida y pasa a la siguiente.
+    // Si el que adivina acierta la palabra, gana el. Si no, gana el que la puso.
+    // Devuelve el jugador que ha ganado la partida.
+    public Jugador registrarResultado(boolean acierta) {
+        Jugador ganador;
+        if (acierta) {
+            ganador = getAdivinador();
+        } else {
+            ganador = getProponente();
+        }
+        ganador.sumarVictoria();
+        siguientePartida();
+        return ganador;
+    }
+
+    // La competicion termina cuando alguien llega a 3 victorias
+    // o cuando ya se han jugado las 5 partidas
+    public boolean haTerminado() {
+        if (jugadores[0].getVictorias() >= VICTORIAS_PARA_GANAR) {
+            return true;
+        }
+        if (jugadores[1].getVictorias() >= VICTORIAS_PARA_GANAR) {
+            return true;
+        }
+        return partidasJugadas >= MAX_PARTIDAS;
     }
 }
