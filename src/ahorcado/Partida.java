@@ -7,6 +7,7 @@ public class Partida {
     private String palabra;
     private char[] letras;
     private int fallos;
+    private String letrasUsadas;
 
     public Partida(String palabra) {
         this.palabra = palabra.toLowerCase();
@@ -15,6 +16,7 @@ public class Partida {
             letras[i] = '_';
         }
         fallos = 0;
+        letrasUsadas = "";
     }
 
     // Devuelve la palabra con guiones, por ejemplo: _ _ _ _
@@ -30,11 +32,22 @@ public class Partida {
         return palabra.length();
     }
 
+    // Devuelve true si la letra ya se habia dicho antes
+    public boolean estaRepetida(char letra) {
+        letra = Character.toLowerCase(letra);
+        return letrasUsadas.indexOf(letra) >= 0;
+    }
+
     // Descubre la letra en todas sus posiciones.
     // Si la letra no esta, suma un fallo.
+    // Si la letra ya se habia dicho, no hace nada.
     // Devuelve true si la letra esta en la palabra.
     public boolean probarLetra(char letra) {
         letra = Character.toLowerCase(letra);
+        if (estaRepetida(letra)) {
+            return palabra.indexOf(letra) >= 0;
+        }
+        letrasUsadas = letrasUsadas + letra;
         boolean acierto = false;
         for (int i = 0; i < palabra.length(); i++) {
             if (palabra.charAt(i) == letra) {

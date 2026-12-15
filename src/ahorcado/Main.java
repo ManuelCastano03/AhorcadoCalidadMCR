@@ -18,7 +18,9 @@ public class Main {
             consola.mostrar("Intentos restantes: " + partida.getIntentosRestantes());
             char letra = consola.leerLetra();
 
-            if (partida.probarLetra(letra)) {
+            if (partida.estaRepetida(letra)) {
+                consola.mostrar("Ya habias dicho la letra " + letra + ". No cuenta como fallo.");
+            } else if (partida.probarLetra(letra)) {
                 consola.mostrar("Bien, la letra " + letra + " esta en la palabra.");
             } else {
                 consola.mostrar("La letra " + letra + " no esta.");
