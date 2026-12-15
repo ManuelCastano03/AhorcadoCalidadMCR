@@ -56,10 +56,13 @@ public class Main {
 
             Jugador ganador = competicion.registrarResultado(acierta);
             consola.mostrar("Gana la partida " + ganador.getNombre() + ".");
+            consola.mostrar("Marcador: " + competicion.getMarcador());
         }
 
         consola.mostrar("");
         consola.mostrar("Fin de la competicion.");
+        consola.mostrar("Resultado final: " + competicion.getMarcador());
+        consola.mostrar("El ganador es " + competicion.getGanador().getNombre() + ". Enhorabuena!");
     }
 
     // Juega una partida completa. Devuelve true si se adivina la palabra.

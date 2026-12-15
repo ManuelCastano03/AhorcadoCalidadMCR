@@ -60,4 +60,18 @@ public class Competicion {
         }
         return partidasJugadas >= MAX_PARTIDAS;
     }
+
+    // Devuelve el marcador, por ejemplo: Ana 2 - 1 Luis
+    public String getMarcador() {
+        return jugadores[0].getNombre() + " " + jugadores[0].getVictorias()
+                + " - " + jugadores[1].getVictorias() + " " + jugadores[1].getNombre();
+    }
+
+    // Devuelve el jugador con mas victorias
+    public Jugador getGanador() {
+        if (jugadores[0].getVictorias() > jugadores[1].getVictorias()) {
+            return jugadores[0];
+        }
+        return jugadores[1];
+    }
 }
